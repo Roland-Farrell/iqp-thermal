@@ -13,6 +13,11 @@ dependencies = ["jax", "optax", "numpy"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+paper = ["matplotlib", "pandas"]
+
+[project.urls]
+Repository = "https://github.com/Roland-Farrell/iqp-thermal"
+Paper = "https://arxiv.org/abs/2612.40139"
 
 [tool.setuptools.packages.find]
 where = ["src"]

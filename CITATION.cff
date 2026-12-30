@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "iqp-thermal"
+type: software
+authors:
+  - name: "The iqp-thermal authors"
+license: MIT
+repository-code: "https://github.com/Roland-Farrell/iqp-thermal"
+preferred-citation:
+  type: article
+  title: "Classically trained IQP ensembles for Gibbs state preparation on a quantum computer"
+  authors:
+    - family-names: Funck
+      given-names: Marlene
+    - family-names: Rieger
+      given-names: Carla Sophie
+    - family-names: Puig
+      given-names: Ricard
+    - family-names: Chang
+      given-names: Rebecca
+    - family-names: Nguyen
+      given-names: Quoc Chuong
+    - family-names: Ramos-Calderer
+      given-names: Sergi
+    - family-names: Thanasilp
+      given-names: Supanut
+    - family-names: Farrell
+      given-names: Roland C.
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.40139"
+  doi: "10.48550/arXiv.2612.40139"
+  url: "https://arxiv.org/abs/2612.40139"

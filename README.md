@@ -3,8 +3,8 @@
 Variational thermal (Gibbs) states of spin Hamiltonians with a shallow quantum circuit and a classical latent distribution.
 The training is entirely classical and needs no `2^n` object: the energy of the ansatz has a closed form.
 
-> Working name and version 0.1.0. The citation and the scripts that reproduce the paper's figures are still to be added
-> (see the end of this file).
+This is the code of the paper *Classically trained IQP ensembles for Gibbs state preparation on a quantum computer*,
+[arXiv:2612.40139](https://arxiv.org/abs/2612.40139). The scripts and data behind its figures are in [`paper/`](paper/README.md).
 
 ## The ansatz
 
@@ -189,7 +189,18 @@ observables and patch states against dense density matrices, and a short trainin
 
 MIT, see `LICENSE`.
 
-## Still to be added
+## Citation
 
-- The citation of the paper.
-- `paper/`: the scripts and trained parameters that reproduce the figures of the paper.
+If you use this code, please cite
+
+```bibtex
+@article{Funck:2026iqp,
+  title         = {Classically trained IQP ensembles for Gibbs state preparation on a quantum computer},
+  author        = {Funck, Marlene and Rieger, Carla Sophie and Puig, Ricard and Chang, Rebecca and Nguyen, Quoc Chuong
+                   and Ramos-Calderer, Sergi and Thanasilp, Supanut and Farrell, Roland C.},
+  year          = {2026},
+  eprint        = {2612.40139},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph}
+}
+```
