@@ -1,9 +1,6 @@
 # iqp-thermal
 
-Variational thermal (Gibbs) states of spin Hamiltonians with a shallow quantum circuit and a classical latent distribution.
-The training is entirely classical and needs no `2^n` object: the energy of the ansatz has a closed form.
-
-This is the code of the paper *Classically trained IQP ensembles for Gibbs state preparation on a quantum computer*,
+This is the code for the paper *Classically trained IQP ensembles for Gibbs state preparation on a quantum computer*,
 [arXiv:2612.40139](https://arxiv.org/abs/2612.40139). The scripts and data behind its figures are in [`paper/`](paper/README.md).
 
 ## The ansatz
@@ -23,8 +20,7 @@ The states `U|z>` are orthonormal, so the entropy of `rho` is the Shannon entrop
 F = <H> - S / beta
 ```
 
-can be estimated from samples of `p` alone. `F` is an upper bound on the exact free energy for any parameters, and
-`beta (F - F_exact)` is the relative entropy between `rho` and the Gibbs state.
+can be estimated from samples of `p` alone. The exact Gibbs state minimizes `F` and we obtain an approximation by optimizing the parameters in `rho` to minimize `F`.
 
 ## Install
 
@@ -33,7 +29,6 @@ pip install -e .
 ```
 
 Dependencies: `jax`, `optax`, `numpy`. Tested with Python 3.12, jax 0.10.1, optax 0.2.8 and numpy 2.4.6.
-Everything runs in double precision on a CPU.
 
 ## Quickstart
 
@@ -72,19 +67,6 @@ print(point.F / n, point.E / n, point.S / n)                      # free energy,
 | Single-qubit layers | a general rotation per qubit before and after the entangling layer | |
 | Latent distribution | fully visible sigmoid belief network in the order of the site indices | |
 
-The cost of one Hamiltonian term is proportional to the degree of the gate graph, so the energy of a sparse model costs
-`O(n)` per bitstring and all-to-all gates cost `O(n)` per term.
-
-Two things to keep in mind:
-
-- **The closed-form energy is exact for every model in the table**, and the tests check it against dense matrices.
-  The training schedule, however, was developed on Ising-type models (`ZZ` couplings in a transverse field).
-  For another model, compare with a reference where one is available.
-- **The package is flexible, the ansatz is not universal.** How close the trained state gets to the Gibbs state depends on
-  the model. The free energy tells you: it is a certified upper bound, and lower is better.
-
-If you need terms on more qubits, the place to extend is `iqp_thermal/energy.py`.
-
 ## Training
 
 Every update draws a batch of bitstrings from `p`, evaluates their closed-form energies and takes one Adam step.
@@ -98,8 +80,6 @@ Every update draws a batch of bitstrings from `p`, evaluates their closed-form e
 5. **Polish.** Add low-rate blocks until the free energy stops improving.
 6. **Confirmation.** Evaluate the final parameters with fresh draws.
 
-Every choice between candidates uses the free energy only, estimated from draws that were not used for training.
-
 | Preset | Use | Budget |
 |---|---|---|
 | `Protocol.paper()` | the schedule of the paper | 1024 draws per update, 6400 updates per training leg |
@@ -110,13 +90,6 @@ Every choice between candidates uses the free energy only, estimated from draws 
 Neighbouring targets can be at most 1.2 apart: beyond that a cooling leg has too few updates left at its target and
 `train` raises an error.
 
-**Local optima.** The optimization can end in a worse local optimum for some seeds.
-Because `F` is an upper bound, it is always valid to run a few seeds (`train(..., seed=s)`) and keep the lowest `F`.
-The separable warm start is the better starting point for the disordered models it was developed on.
-On clean lattice models it is not always: there, also try training all parameters from the random start,
-`Trainer(...).leg(ansatz.init_params(seed), schedule, beta, "cold", keep_initial=False)`, and compare the free energies.
-
-`iqp_thermal.train.Trainer` exposes the building blocks (`updates`, `leg`, `select`) for a different schedule.
 
 ## After training
 
@@ -154,9 +127,7 @@ It is not used in training.
   The parameters `theta_x` and `theta_xx` are half of those angles: `W = exp(-i [sum theta_x X + sum theta_xx X X])`.
 - `SpinHamiltonian.ising(n, bonds, J, hx, hz)` is `sum J Z Z + hx sum X + hz sum Z`: a field written as `-h sum X` is
   `hx = -h`. The sign of a transverse field does not change the spectrum.
-- `F`, `E` and `S` returned by `train` are totals, not per spin. Entropies are in nats.
-- `Ansatz.from_legacy` / `to_legacy` convert to the five-array parameter layout of the research code that produced the
-  paper's data.
+
 
 ## Modules
 
